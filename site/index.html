@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ampersand Koffie — Kopi &amp; Manual Brew, Pesan Lewat WhatsApp</title>
+  <meta name="description" content="Ampersand Koffie: latte, honey latte, kopi susu, americano, dan manual brew dari biji pilihan Gayo, Puntang, dan Cikuray. Pesan langsung lewat WhatsApp.">
+  <meta name="theme-color" content="#FEF2BD">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ampersand Koffie">
+  <meta property="og:description" content="Kopi &amp; manual brew pilihan. Susun pesananmu dan kirim lewat WhatsApp.">
+  <meta property="og:image" content="assets/logo-light.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/logo-light.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ak-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="#beranda" aria-label="Ampersand Koffie, ke atas">
+          <img class="logo" src="assets/logo-light.webp" alt="" width="44" height="44">
+          <span>Ampersand Koffie</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#menu">Menu</a>
+          <a href="#manual-brew">Manual Brew</a>
+          <a href="#pesan">Pesan</a>
+          <a href="#lokasi">Lokasi</a>
+        </nav>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti mode">🌙</button>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Ampersand%20Koffie%2C%20saya%20mau%20pesan" target="_blank" rel="noopener">Pesan Disini</a>
+        </div>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigasi cepat">
+        <a href="#menu">Menu</a>
+        <a href="#manual-brew">Manual Brew</a>
+        <a href="#pesan">Pesan</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="container">
+        <img class="logo" src="assets/logo-light.webp" alt="Logo Ampersand Koffie" width="220" height="221">
+        <h1>Kopi &amp; cerita, dalam satu cangkir</h1>
+        <p>Latte, kopi susu, dan manual brew dari biji pilihan nusantara. Susun pesananmu di sini, lalu kirim lewat WhatsApp.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#menu">Lihat Menu</a>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Ampersand%20Koffie%2C%20saya%20mau%20pesan" target="_blank" rel="noopener">Pesan Disini</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <h2>Menu Utama</h2>
+        <p class="section-sub">Pilih favoritmu, tambahkan ke keranjang, dan kirim pesanan lewat WhatsApp.</p>
+        <div id="menu-grid" class="grid grid-menu"></div>
+      </div>
+    </section>
+
+    <section id="manual-brew" class="section band-manual">
+      <div class="container">
+        <p class="eyebrow">Manual Brew</p>
+        <h2>Manual Brew — Cerita di Balik Biji</h2>
+        <p class="section-sub">Tiga biji pilihan, tiga asal berbeda. Kenali dulu kisahnya sebelum kamu menyeduhnya.</p>
+        <div id="manual-grid" class="grid grid-manual"></div>
+      </div>
+    </section>
+
+    <section id="pesan" class="section">
+      <div class="container">
+        <h2>Pesan</h2>
+        <p class="section-sub">Cek keranjangmu, isi data, lalu kirim ke WhatsApp.</p>
+        <div class="order-layout">
+          <div class="panel">
+            <h3>Keranjang</h3>
+            <div id="cart-list"></div>
+            <div class="cart-total"><span>Total</span><span id="cart-total">Rp 0</span></div>
+          </div>
+          <div class="panel">
+            <h3>Data Pemesan</h3>
+            <form id="order-form" novalidate></form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lokasi" class="section">
+      <div class="container">
+        <h2>Tentang &amp; Lokasi</h2>
+        <div class="about-grid">
+          <div>
+            <h3>Kenapa namanya &amp;?</h3>
+            <p>Tanda &amp; berarti penghubung. Bagi kami, kopi adalah penghubung antara petani dan peminum, antara obrolan dan teman, antara pagi dan semangat. Ampersand Koffie ada untuk menyambungkan semuanya lewat segelas kopi.</p>
+            <ul class="info-list">
+              <li><strong>Jam buka:</strong> Setiap hari, 08.00 – 21.00</li>
+              <li><strong>Alamat:</strong> Jl. Contoh No. 1, Kota Anda</li>
+              <li><strong>Instagram:</strong> <a href="https://instagram.com/ampersandkoffie" target="_blank" rel="noopener">@ampersandkoffie</a></li>
+            </ul>
+          </div>
+          <div class="map-box" id="map-box"><p>Peta lokasi akan ditampilkan di sini.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Ampersand Koffie</h3>
+          <p>Kopi &amp; manual brew pilihan.</p>
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Ampersand%20Koffie%2C%20saya%20mau%20pesan" target="_blank" rel="noopener">Pesan Disini</a>
+        </div>
+        <div>
+          <h3>Kontak</h3>
+          <p>WhatsApp: <strong id="wa-number">+62 812-3456-7890</strong></p>
+          <p><a href="https://instagram.com/ampersandkoffie" target="_blank" rel="noopener">Instagram @ampersandkoffie</a></p>
+        </div>
+        <div>
+          <h3>Alamat</h3>
+          <p id="footer-address">Jl. Contoh No. 1, Kota Anda</p>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Ampersand Koffie</p>
+    </div>
+  </footer>
+
+  <button id="cart-fab" class="cart-fab" type="button" hidden aria-label="Buka keranjang">🛒 <span id="cart-count">0</span></button>
+
+  <script type="module">
+    import { initTheme } from './js/theme.js';
+    initTheme();
+  </script>
+</body>
+</html>
