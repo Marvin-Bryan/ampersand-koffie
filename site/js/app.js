@@ -83,6 +83,8 @@ function renderCart() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
   $('cart-count').textContent = String(count);
   $('cart-fab').hidden = count === 0;
+  $('success').hidden = true;
+  updateSendState();
 }
 function change(l, qty) {
   cart = setQty(cart, l.id, l.variant, qty);
@@ -94,7 +96,7 @@ $('cart-fab').addEventListener('click', () => $('pesan').scrollIntoView({ behavi
 const form = $('order-form');
 const slots = ['Secepatnya'];
 for (let m = 8 * 60; m <= 21 * 60; m += 30) {
-  slots.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
+  slots.push(`${String(Math.floor(m / 60)).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`);
 }
 const timeOpts = slots.map((s) => `<option value="${s}">${s}</option>`).join('');
 form.innerHTML = `
@@ -129,30 +131,48 @@ function currentForm() {
     address: f.get('address') || '', time: f.get('time') || '', notes: f.get('notes') || '',
   };
 }
-form.addEventListener('change', (e) => {
-  if (e.target.name === 'method') addrField.hidden = e.target.value !== 'antar';
-});
-function showErrors(errors) {
+const touched = new Set();
+function showErrors(errors, only) {
   ['name', 'method', 'address', 'time', 'cart'].forEach((k) => {
+    const show = errors[k] && (only === 'all' || only.has(k) || k === 'cart');
+    const msg = show ? errors[k] : '';
     const box = $(`e-${k}`);
-    box.textContent = errors[k] || '';
-    box.hidden = !errors[k];
+    box.textContent = msg;
+    box.hidden = !msg;
     const input = k === 'name' ? $('f-name') : k === 'address' ? $('f-address') : k === 'time' ? $('f-time') : null;
-    if (input) input.setAttribute('aria-invalid', errors[k] ? 'true' : 'false');
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   });
 }
+function updateSendState() {
+  const { ok, errors } = validate(cart, currentForm());
+  $('send-btn').disabled = !ok;
+  showErrors(errors, touched);
+}
+form.addEventListener('change', (e) => {
+  if (e.target.name === 'method') addrField.hidden = e.target.value !== 'antar';
+  if (e.target.name) touched.add(e.target.name);
+  updateSendState();
+});
+form.addEventListener('input', (e) => {
+  if (e.target.name) touched.add(e.target.name);
+  updateSendState();
+});
+form.addEventListener('focusout', (e) => {
+  if (e.target.name) { touched.add(e.target.name); updateSendState(); }
+});
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   $('success').hidden = true;
   const data = currentForm();
   const { ok, errors } = validate(cart, data);
-  showErrors(errors);
+  showErrors(errors, 'all');
   if (!ok) {
     const first = ['name', 'address', 'time'].find((k) => errors[k]);
     if (first) $(`f-${first}`).focus();
     return;
   }
-  window.open(waLink(CONFIG.waNumber, buildMessage(cart, data, MENU)), '_blank');
+  const url = waLink(CONFIG.waNumber, buildMessage(cart, data, MENU));
+  if (!window.open(url, '_blank')) location.href = url;
   $('success').hidden = false;
 });
 $('clear-cart').addEventListener('click', () => {
