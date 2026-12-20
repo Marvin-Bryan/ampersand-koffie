@@ -82,15 +82,28 @@ function renderCart() {
   $('cart-total').textContent = formatRupiah(cartTotal(cart, MENU));
   const count = cart.reduce((s, l) => s + l.qty, 0);
   $('cart-count').textContent = String(count);
-  $('cart-fab').hidden = count === 0;
+  updateFab();
   $('success').hidden = true;
   updateSendState();
 }
 function change(l, qty) {
   cart = setQty(cart, l.id, l.variant, qty);
+  if (cart.length === 0) cartAttempted = true;
   save(); renderCart();
 }
 $('cart-fab').addEventListener('click', () => $('pesan').scrollIntoView({ behavior: 'smooth' }));
+// Sembunyikan tombol keranjang mengambang saat bagian #pesan terlihat (agar tidak menutupi tombol kirim).
+let pesanVisible = false;
+function updateFab() {
+  const count = cart.reduce((s, l) => s + l.qty, 0);
+  $('cart-fab').hidden = count === 0 || pesanVisible;
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    pesanVisible = entries[entries.length - 1].isIntersecting;
+    updateFab();
+  }).observe($('pesan'));
+}
 
 // ---------- Form ----------
 const form = $('order-form');
@@ -133,9 +146,11 @@ function currentForm() {
   };
 }
 const touched = new Set();
+// Pesan keranjang kosong baru tampil setelah percobaan kirim atau keranjang dikosongkan.
+let cartAttempted = false;
 function showErrors(errors, only) {
   ['name', 'method', 'address', 'time', 'cart'].forEach((k) => {
-    const show = errors[k] && (only === 'all' || only.has(k) || k === 'cart');
+    const show = errors[k] && (only === 'all' || only.has(k) || (k === 'cart' && cartAttempted));
     const msg = show ? errors[k] : '';
     const box = $(`e-${k}`);
     box.textContent = msg;
@@ -169,6 +184,7 @@ form.addEventListener('focusout', (e) => {
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   $('success').hidden = true;
+  cartAttempted = true;
   const data = currentForm();
   const { ok, errors } = validate(cart, data);
   showErrors(errors, 'all');
@@ -178,11 +194,12 @@ form.addEventListener('submit', (e) => {
     return;
   }
   const url = waLink(CONFIG.waNumber, buildMessage(cart, data, MENU));
-  if (!window.open(url, '_blank')) location.href = url;
+  // Browser dalam aplikasi (Instagram/WhatsApp) bisa gagal di window.open; keranjang tersimpan di localStorage.
   $('success').hidden = false;
+  location.href = url;
 });
 $('clear-cart').addEventListener('click', () => {
-  cart = []; save(); renderCart(); $('success').hidden = true;
+  cart = []; cartAttempted = false; save(); renderCart(); $('success').hidden = true;
 });
 
 renderCart();

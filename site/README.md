@@ -35,10 +35,10 @@ Setelah mengubah menu, jalankan tes (lihat di bawah).
 
 ## Mengganti gambar placeholder
 
-Gambar produk saat ini masih berupa kotak placeholder bertanda ☕. Untuk menggantinya:
+Gambar produk saat ini masih berupa kotak placeholder. Pada kartu menu di `index.html`, kotak ini tidak ditulis di HTML, tetapi dibuat oleh `js/app.js` lewat pemanggilan `el('div', { class: 'placeholder-img', … })` di fungsi `renderCard`. Untuk menggantinya:
 
 1. Simpan foto di folder `assets/` (disarankan WebP atau JPG, rasio 4:3, lebar sekitar 800 px).
-2. Pada `index.html`/`js/app.js` (kartu menu) dan `manual-brew.html` (cerita biji), ganti elemen `<div class="placeholder-img">...</div>` dengan `<img src="assets/nama-foto.webp" alt="Deskripsi foto" loading="lazy">`.
+2. Kartu menu (`index.html`): ubah pemanggilan `el('div', { class: 'placeholder-img', … })` di `js/app.js` menjadi `el('img', { src: 'assets/nama-foto.webp', alt: 'Deskripsi foto', loading: 'lazy' })`. Cerita biji (`manual-brew.html`): ganti elemen `<div class="placeholder-img">...</div>` di HTML dengan `<img src="assets/nama-foto.webp" alt="Deskripsi foto" loading="lazy">`.
 3. Jika ukuran gambar tidak pas, atur lewat CSS di `css/style.css`.
 
 Logo ada di `assets/logo-light.webp` (mode terang) dan `assets/logo-dark.webp` (mode gelap). Ganti file dengan nama yang sama untuk memperbarui logo.
