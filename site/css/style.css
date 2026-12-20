@@ -184,3 +184,36 @@ input, select, textarea {
 .success { margin-top: 1rem; padding: .9rem; border: var(--stroke) dashed var(--border); border-radius: 12px; }
 .success p { margin: 0 0 .6rem; font-weight: 700; }
 .send-hint { font-weight: 700; margin: .4rem 0; }
+
+/* Halaman cerita manual brew */
+.story-intro { padding-bottom: 1rem; }
+.story-intro h1 { margin-bottom: .3em; }
+.story-jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.story-jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem;
+  border: var(--stroke) solid var(--border); border-radius: 999px; font-weight: 700; text-decoration: none; color: var(--text);
+}
+.story-jump a:hover { background: var(--surface); }
+.story-section { padding: 1.5rem 0; }
+.story-body { gap: .3rem; padding: 1.2rem; }
+.story-body h2 { margin: 0 0 .3em; }
+.story-body h3 { margin: .8rem 0 .1rem; color: var(--accent); }
+[data-theme='light'] .story-body h3 { color: var(--card-text); }
+.story-body p { margin: 0; overflow-wrap: anywhere; }
+.story-body .btn { margin-top: 1.2rem; align-self: flex-start; }
+.award-badge {
+  display: flex; gap: .6rem; align-items: center; margin: .4rem 0 .2rem !important;
+  padding: .7rem .9rem; border-radius: var(--radius);
+  background: var(--primary); color: var(--primary-text);
+}
+.award-badge > span:first-child { font-size: 1.8rem; line-height: 1; }
+.references { padding-top: 1.5rem; font-size: .9rem; }
+.references h2 { font-size: 1.4rem; }
+.refs-note { color: var(--muted); margin: 0 0 .4rem; }
+.refs { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.refs a { color: var(--text); overflow-wrap: anywhere; }
+@media (min-width: 760px) {
+  .story { flex-direction: row; }
+  .story .placeholder-img { flex: 0 0 38%; aspect-ratio: auto; border-bottom: 0; border-right: var(--stroke) solid var(--border); }
+  .story-body { flex: 1; padding: 1.8rem; }
+}
