@@ -117,6 +117,7 @@ form.innerHTML = `
     <textarea id="f-notes" name="notes" rows="2"></textarea></div>
   <div id="e-cart" class="field-error" role="alert" hidden></div>
   <p class="note-small">Total di website adalah perkiraan. Ongkir dikonfirmasi via WhatsApp.</p>
+  <p id="send-hint" class="note-small send-hint" role="status" hidden></p>
   <button type="submit" class="btn btn-wa" id="send-btn">Kirim ke WhatsApp</button>
   <div id="success" class="success" role="status" hidden>
     <p>Pesanan dibuka di WhatsApp — tinggal tekan kirim ya!</p>
@@ -146,6 +147,11 @@ function showErrors(errors, only) {
 function updateSendState() {
   const { ok, errors } = validate(cart, currentForm());
   $('send-btn').disabled = !ok;
+  const labels = { name: 'Nama', method: 'Cara ambil', address: 'Alamat', time: 'Waktu' };
+  const missing = Object.keys(labels).filter((k) => errors[k]).map((k) => labels[k]);
+  const hint = $('send-hint');
+  hint.textContent = missing.length && !errors.cart ? `Lengkapi dulu: ${missing.join(', ')}` : '';
+  hint.hidden = !hint.textContent;
   showErrors(errors, touched);
 }
 form.addEventListener('change', (e) => {
