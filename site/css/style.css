@@ -13,11 +13,11 @@
 [data-theme='dark'] {
   --bg: #000000; --surface: #111111; --text: #FFFFFF; --muted: #D0D0D0;
   --primary: #FFFFFF; --primary-text: #000000; --accent: #FEF2BD;
-  --border: rgba(255, 255, 255, .35); --card-text: #FFFFFF; --ph-bg: #1c1c1c;
+  --border: rgba(255, 255, 255, .5); --card-text: #FFFFFF; --ph-bg: #1c1c1c;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: 130px; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
@@ -63,9 +63,11 @@ img { max-width: 100%; height: auto; }
   width: 44px; height: 44px; border-radius: 50%; border: var(--stroke) solid var(--primary);
   background: transparent; font-size: 1.2rem; cursor: pointer; color: var(--text);
 }
-.site-header .btn-wa { padding: .4rem .8rem; font-size: .92rem; }
+.site-header .btn-wa { padding: .4rem .8rem; font-size: .92rem; white-space: nowrap; }
 .mobile-nav { display: flex; gap: .4rem; overflow-x: auto; padding: .3rem 0 .6rem; }
 .mobile-nav a { white-space: nowrap; text-decoration: none; font-weight: 700; padding: .45rem .8rem; border: 1px solid var(--border); border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center; }
+
+[data-theme='light'] .logo-dark, [data-theme='dark'] .logo-light { display: none !important; }
 
 /* Hero */
 .hero { padding: 2.5rem 0 3rem; text-align: center; }
@@ -136,11 +138,13 @@ input, select, textarea {
 }
 .cart-fab[hidden] { display: none; }
 
+@media (max-width: 479px) { .brand span { display: none; } }
 @media (min-width: 640px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
   h1 { font-size: 3.2rem; }
 }
 @media (min-width: 900px) {
+  html { scroll-padding-top: 84px; }
   .nav-links { display: flex; }
   .mobile-nav { display: none; }
   .header-actions { margin-left: 0; }
@@ -152,5 +156,3 @@ input, select, textarea {
   .hero { padding: 4rem 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.site-header .btn-wa { white-space: nowrap; }
-@media (max-width: 479px) { .brand span { display: none; } }

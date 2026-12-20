@@ -1,6 +1,6 @@
 // Mode terang/gelap. Kunci localStorage: ak-theme.
 const KEY = 'ak-theme';
-const LOGOS = { light: 'assets/logo-light.webp', dark: 'assets/logo-dark.webp' };
+// Logo terang/gelap diganti lewat CSS ([data-theme]) agar tidak berkedip.
 
 function stored() {
   try {
@@ -17,9 +17,6 @@ function systemTheme() {
 
 function apply(theme) {
   document.documentElement.dataset.theme = theme;
-  document.querySelectorAll('img.logo').forEach((img) => {
-    img.src = LOGOS[theme];
-  });
   const btn = document.getElementById('theme-toggle');
   if (btn) {
     btn.textContent = theme === 'dark' ? '☀️' : '🌙';
