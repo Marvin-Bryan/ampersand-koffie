@@ -113,9 +113,9 @@
             <h3>Kenapa namanya &amp;?</h3>
             <p>Tanda &amp; berarti penghubung. Bagi kami, kopi adalah penghubung antara petani dan peminum, antara obrolan dan teman, antara pagi dan semangat. Ampersand Koffie ada untuk menyambungkan semuanya lewat segelas kopi.</p>
             <ul class="info-list">
-              <li><strong>Jam buka:</strong> Setiap hari, 08.00 – 21.00</li>
-              <li><strong>Alamat:</strong> Jl. Contoh No. 1, Kota Anda</li>
-              <li><strong>Instagram:</strong> <a href="https://instagram.com/ampersandkoffie" target="_blank" rel="noopener">@ampersandkoffie</a></li>
+              <li><strong>Jam buka:</strong> <span data-config="hours">Setiap hari, 08.00 – 21.00</span></li>
+              <li><strong>Alamat:</strong> <span data-config="address">Jl. Contoh No. 1, Kota Anda</span></li>
+              <li><strong>Instagram:</strong> <a data-config="instagram" href="https://instagram.com/ampersandkoffie" target="_blank" rel="noopener">@ampersandkoffie</a></li>
             </ul>
           </div>
           <div class="map-box" id="map-box"><p>Peta lokasi akan ditampilkan di sini.</p></div>
@@ -135,7 +135,7 @@
         <div>
           <h3>Kontak</h3>
           <p>WhatsApp: <strong id="wa-number">+62 812-3456-7890</strong></p>
-          <p><a href="https://instagram.com/ampersandkoffie" target="_blank" rel="noopener">Instagram @ampersandkoffie</a></p>
+          <p><a data-config="instagram" href="https://instagram.com/ampersandkoffie" target="_blank" rel="noopener">Instagram @ampersandkoffie</a></p>
         </div>
         <div>
           <h3>Alamat</h3>
@@ -152,5 +152,6 @@
     import { initTheme } from './js/theme.js';
     initTheme();
   </script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

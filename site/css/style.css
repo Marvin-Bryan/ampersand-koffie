@@ -156,3 +156,30 @@ input, select, textarea {
   .hero { padding: 4rem 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Keranjang & form */
+.card .meta { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; font-size: .92rem; }
+.card .meta dt { font-weight: 800; }
+.card .meta dd { margin: 0; }
+.card select { margin-top: auto; }
+.card .btn { width: 100%; }
+.story-link { font-weight: 800; padding: .5rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+.cart-line { display: grid; grid-template-columns: 1fr auto; gap: .3rem .6rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--border); }
+.cart-info { display: flex; flex-direction: column; min-width: 0; }
+.cart-ctrl { display: flex; align-items: center; gap: .3rem; grid-column: 1; }
+.line-total { grid-column: 2; grid-row: 1; font-weight: 800; }
+.qty-btn { width: 44px; height: 44px; border-radius: 50%; border: var(--stroke) solid var(--border); background: transparent; color: var(--card-text); font: 800 1.2rem var(--font-body); cursor: pointer; }
+.qty { min-width: 1.8rem; text-align: center; font-weight: 800; }
+.qty-del { margin-left: .4rem; font-size: 1rem; }
+.fieldset { border: 0; padding: 0; margin: 0 0 .9rem; min-width: 0; }
+.fieldset legend { font-weight: 700; padding: 0; margin-bottom: .25rem; }
+.radio { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.radio input { width: 22px; min-height: 0; height: 22px; accent-color: var(--primary); }
+.field-error[hidden], [hidden] { display: none; }
+.field input[aria-invalid='true'], .field textarea[aria-invalid='true'], .field select[aria-invalid='true'] { border-color: var(--accent); border-width: 3px; }
+.panel input, .panel select, .panel textarea { background: var(--bg); }
+.panel .field-error { color: var(--card-text); }
+.panel .note-small { color: var(--muted); }
+#send-btn { width: 100%; margin-top: .4rem; }
+.success { margin-top: 1rem; padding: .9rem; border: var(--stroke) dashed var(--border); border-radius: 12px; }
+.success p { margin: 0 0 .6rem; font-weight: 700; }
