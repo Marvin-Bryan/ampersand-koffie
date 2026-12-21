@@ -108,7 +108,7 @@ if ('IntersectionObserver' in window) {
 // ---------- Form ----------
 const form = $('order-form');
 const slots = ['Secepatnya'];
-for (let m = 8 * 60; m <= 21 * 60; m += 30) {
+for (let m = 9 * 60; m <= 21 * 60; m += 30) {
   slots.push(`${String(Math.floor(m / 60)).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`);
 }
 const timeOpts = slots.map((s) => `<option value="${s}">${s}</option>`).join('');
